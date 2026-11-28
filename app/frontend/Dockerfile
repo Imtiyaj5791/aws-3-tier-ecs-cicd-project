@@ -1,5 +1,7 @@
 FROM node:22-alpine AS build
 
+RUN apk add --no-cache --upgrade zlib
+
 WORKDIR /app
 
 COPY package*.json ./
@@ -11,6 +13,8 @@ COPY . .
 RUN npm run build
 
 FROM nginx:alpine
+
+RUN apk add --no-cache --upgrade zlib
 
 COPY --from=build /app/dist /usr/share/nginx/html
 
