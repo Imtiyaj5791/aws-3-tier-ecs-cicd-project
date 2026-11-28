@@ -1,0 +1,30 @@
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+override.tf
+override.tf.json
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.ppk
+*.key
+
+# Node.js
+node_modules/
+npm-debug.log*
+dist/
+build/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+*.tfvars
