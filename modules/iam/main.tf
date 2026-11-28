@@ -32,3 +32,19 @@ resource "aws_iam_role" "ecs_task" {
     }]
   })
 }
+
+resource "aws_iam_role_policy" "ecs_secrets" {
+  name = "${var.project_name}-${var.environment}-ecs-secrets-policy"
+  role = aws_iam_role.ecs_execution.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect = "Allow"
+      Action = [
+        "secretsmanager:GetSecretValue"
+      ]
+      Resource = "arn:aws:secretsmanager:ap-south-1:857909159927:secret:ecommerce/dev/db-password-*"
+    }]
+  })
+}

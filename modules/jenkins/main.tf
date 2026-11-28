@@ -71,3 +71,45 @@ resource "aws_iam_instance_profile" "jenkins" {
   name = "centralized-jenkins-profile"
   role = aws_iam_role.jenkins.name
 }
+
+resource "aws_iam_role_policy" "ecs_deployment" {
+  name = "jenkins-ecs-deployment-policy"
+  role = aws_iam_role.jenkins.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "ecs:RegisterTaskDefinition",
+          "ecs:DeregisterTaskDefinition",
+          "ecs:DescribeTaskDefinition",
+          "ecs:DescribeClusters",
+          "ecs:DescribeServices",
+          "ecs:DescribeTasks",
+          "ecs:ListTasks",
+          "ecs:CreateService",
+          "ecs:UpdateService",
+          "ecs:TagResource",
+          "ecs:RunTask",
+         "ec2:DescribeSecurityGroups",
+         "elasticloadbalancing:DescribeTargetGroups",
+         "logs:CreateLogGroup"
+        ]
+        Resource = "*"
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "iam:PassRole"
+        ]
+        Resource = [
+          "arn:aws:iam::857909159927:role/ecommerce-dev-ecs-execution-role",
+          "arn:aws:iam::857909159927:role/ecommerce-dev-ecs-task-role"
+        ]
+      }
+    ]
+  })
+}
