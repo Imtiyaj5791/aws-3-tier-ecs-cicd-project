@@ -2,6 +2,8 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
+const pool = require("./db");
+
 const app = express();
 
 app.use(cors());
@@ -14,12 +16,14 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-app.get("/api/products", (req, res) => {
-  res.json([
-    { id: 1, name: "Laptop", price: 75000 },
-    { id: 2, name: "Headphones", price: 2500 },
-    { id: 3, name: "Keyboard", price: 1500 }
-  ]);
+app.get("/api/products", async (req, res) => {
+  try {
+    const result = await pool.query("SELECT * FROM products");
+    res.json(result.rows);
+  } catch (error) {
+    console.error("Database error:", error);
+    res.status(500).json({ error: "Failed to fetch products" });
+  }
 });
 
 const PORT = process.env.PORT || 5000;
