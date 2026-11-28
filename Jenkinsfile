@@ -200,9 +200,9 @@ EOF
             "name": "backend",
             "command": [
                 "node",
-                "-e",
-                "const {Pool}=require('pg'); const p=new Pool({host:process.env.DB_HOST,port:5432,database:process.env.DB_NAME,user:process.env.DB_USER,password:process.env.DB_PASSWORD,ssl:{rejectUnauthorized:false}}); (async()=>{console.log('Connecting to database...'); await p.query('CREATE TABLE IF NOT EXISTS products (id SERIAL PRIMARY KEY, name VARCHAR(100) NOT NULL, price NUMERIC(10,2) NOT NULL)'); console.log('Products table checked'); const r=await p.query('SELECT COUNT(*) FROM products'); if(Number(r.rows[0].count)===0){await p.query('INSERT INTO products (name,price) VALUES ($1,$2),($3,$4),($5,$6)', ['Laptop',75000,'Headphones',2500,'Keyboard',1500]);} console.log('Database initialization completed'); await p.end()})().catch(async e=>{console.error('DATABASE INITIALIZATION ERROR:',e); try{await p.end()}catch{} process.exit(1)})"
-            ]
+                 "init-db.js"
+
+                 ]
         }
     ]
 }
