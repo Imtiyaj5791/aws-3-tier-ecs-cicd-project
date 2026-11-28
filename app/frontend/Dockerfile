@@ -1,6 +1,6 @@
 FROM node:22-alpine AS build
 
-RUN apk add --no-cache --upgrade zlib openssl
+RUN apk add --no-cache --upgrade zlib openssl libxml2
 
 WORKDIR /app
 
@@ -14,7 +14,7 @@ RUN npm run build
 
 FROM nginx:alpine
 
-RUN apk add --no-cache --upgrade zlib openssl
+RUN apk add --no-cache --upgrade zlib openssl libxml2
 
 COPY --from=build /app/dist /usr/share/nginx/html
 
