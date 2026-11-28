@@ -96,7 +96,9 @@ resource "aws_iam_role_policy" "ecs_deployment" {
           "ecs:RunTask",
          "ec2:DescribeSecurityGroups",
          "elasticloadbalancing:DescribeTargetGroups",
-         "logs:CreateLogGroup"
+         "logs:CreateLogGroup",
+         "logs:DescribeLogStreams",
+         "logs:GetLogEvents",
         ]
         Resource = "*"
       },

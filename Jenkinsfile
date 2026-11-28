@@ -119,7 +119,7 @@ pipeline {
             "secrets": [
                 {
                     "name": "DB_PASSWORD",
-                    "valueFrom": "$DB_SECRET_ARN"
+                    "valueFrom": "${DB_SECRET_ARN}:DB_PASSWORD::"
                 }
             ],
             "logConfiguration": {
