@@ -16,15 +16,29 @@ app.get("/api/health", (req, res) => {
   });
 });
 
+
 app.get("/api/products", async (req, res) => {
   try {
-    const result = await pool.query("SELECT * FROM products");
+    const search = req.query.search;
+
+    let result;
+
+    if (search) {
+      result = await pool.query(
+        "SELECT * FROM products WHERE name ILIKE $1",
+        [`%${search}%`]
+      );
+    } else {
+      result = await pool.query("SELECT * FROM products");
+    }
+
     res.json(result.rows);
   } catch (error) {
     console.error("Database error:", error);
     res.status(500).json({ error: "Failed to fetch products" });
   }
 });
+
 
 const PORT = process.env.PORT || 5000;
 
