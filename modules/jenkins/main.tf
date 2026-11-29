@@ -1,10 +1,10 @@
 resource "aws_instance" "jenkins" {
-  ami                    = var.ami_id
-  instance_type          = var.instance_type
-  subnet_id              = var.subnet_id
-  vpc_security_group_ids = [aws_security_group.jenkins.id]
-  iam_instance_profile   = aws_iam_instance_profile.jenkins.name
-  key_name               = var.key_name
+  ami                         = var.ami_id
+  instance_type               = var.instance_type
+  subnet_id                   = var.subnet_id
+  vpc_security_group_ids      = [aws_security_group.jenkins.id]
+  iam_instance_profile        = aws_iam_instance_profile.jenkins.name
+  key_name                    = var.key_name
   associate_public_ip_address = true
 
   user_data = file("${path.module}/install-jenkins.sh")
@@ -31,13 +31,13 @@ resource "aws_security_group" "jenkins" {
     protocol    = "tcp"
     cidr_blocks = [var.admin_cidr]
   }
-ingress {
-  description = "SSH access"
-  from_port   = 22
-  to_port     = 22
-  protocol    = "tcp"
-  cidr_blocks = [var.admin_cidr]
-}
+  ingress {
+    description = "SSH access"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = [var.admin_cidr]
+  }
 
   egress {
     from_port   = 0
@@ -94,11 +94,11 @@ resource "aws_iam_role_policy" "ecs_deployment" {
           "ecs:UpdateService",
           "ecs:TagResource",
           "ecs:RunTask",
-         "ec2:DescribeSecurityGroups",
-         "elasticloadbalancing:DescribeTargetGroups",
-         "logs:CreateLogGroup",
-         "logs:DescribeLogStreams",
-         "logs:GetLogEvents",
+          "ec2:DescribeSecurityGroups",
+          "elasticloadbalancing:DescribeTargetGroups",
+          "logs:CreateLogGroup",
+          "logs:DescribeLogStreams",
+          "logs:GetLogEvents",
         ]
         Resource = "*"
       },
@@ -111,6 +111,25 @@ resource "aws_iam_role_policy" "ecs_deployment" {
           "arn:aws:iam::857909159927:role/ecommerce-dev-ecs-execution-role",
           "arn:aws:iam::857909159927:role/ecommerce-dev-ecs-task-role"
         ]
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy" "ssm_parameters" {
+  name = "jenkins-ssm-parameters-policy"
+  role = aws_iam_role.jenkins.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "ssm:GetParameter",
+          "ssm:PutParameter"
+        ]
+        Resource = "arn:aws:ssm:ap-south-1:857909159927:parameter/ecommerce/*"
       }
     ]
   })
