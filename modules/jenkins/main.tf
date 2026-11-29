@@ -99,6 +99,7 @@ resource "aws_iam_role_policy" "ecs_deployment" {
           "logs:CreateLogGroup",
           "logs:DescribeLogStreams",
           "logs:GetLogEvents",
+          "rds:DescribeDBInstances",
         ]
         Resource = "*"
       },
@@ -107,10 +108,16 @@ resource "aws_iam_role_policy" "ecs_deployment" {
         Action = [
           "iam:PassRole"
         ]
-        Resource = [
-          "arn:aws:iam::857909159927:role/ecommerce-dev-ecs-execution-role",
-          "arn:aws:iam::857909159927:role/ecommerce-dev-ecs-task-role"
-        ]
+        
+Resource = [
+  "arn:aws:iam::857909159927:role/ecommerce-dev-ecs-execution-role",
+  "arn:aws:iam::857909159927:role/ecommerce-dev-ecs-task-role",
+  "arn:aws:iam::857909159927:role/ecommerce-uat-ecs-execution-role",
+  "arn:aws:iam::857909159927:role/ecommerce-uat-ecs-task-role",
+  "arn:aws:iam::857909159927:role/ecommerce-prod-ecs-execution-role",
+  "arn:aws:iam::857909159927:role/ecommerce-prod-ecs-task-role"
+]
+
       }
     ]
   })
