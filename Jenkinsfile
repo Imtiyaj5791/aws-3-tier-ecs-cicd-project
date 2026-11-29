@@ -143,8 +143,8 @@ pipeline {
                 }
 
                 sh '''
-                    docker build -t $BACKEND_REPO:$IMAGE_TAG ./app/backend
-                    docker build -t $FRONTEND_REPO:$IMAGE_TAG ./app/frontend
+                    docker build -t $BACKEND_IMAGE ./app/backend
+                    docker build -t $FRONTEND_IMAGE ./app/frontend
                 '''
             }
         }
